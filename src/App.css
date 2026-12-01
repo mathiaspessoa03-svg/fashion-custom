@@ -1356,3 +1356,28 @@ footer b {
   letter-spacing: 2px;
   margin-top: 12px;
 }
+
+@media (max-width: 768px) {
+  .hero-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+  }
+
+  .hero-phrase {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .hero-seal {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: 20px auto 0;
+    transform: scale(0.65) rotate(-10deg);
+    transform-origin: top center;
+  }
+}
