@@ -1,16 +1,46 @@
-# React + Vite
+# Fashion Custom
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Loja virtual de streetwear com **estúdio de personalização de camisetas**. Projeto de TCC feito com React + Vite.
 
-Currently, two official plugins are available:
+> Loja de demonstração: nenhum pagamento é real e nenhum dado é enviado para servidor.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## O que o site tem
 
-## React Compiler
+- **Início**: banner, peças em destaque, vantagens da loja, compra por categoria, "como funciona" e newsletter.
+- **Loja**: 35 peças com busca (ignora acentos), filtro por categoria, ordenação por preço ou nome e botão de favoritar.
+- **Favoritos**: lista das peças marcadas com ♡.
+- **Personalizar**: estúdio para criar a camiseta — cor, tamanho, texto (com 4 fontes e cores), envio de estampa, arrastar e ajustar tamanho, frente e costas.
+- **Sacola**: quantidade, remover, cupom de desconto (`FASHION10` dá 10%; `FRETEGRATIS` zera o frete padrão), barra de frete grátis e parcelamento.
+- **Finalizar compra**: formulário com validação, busca de endereço pelo CEP (ViaCEP), frete padrão ou expresso, pagamento por Pix (5% off), cartão ou boleto.
+- **Pedido confirmado**: resumo do pedido com número.
+- A sacola, os favoritos e o cupom ficam salvos no navegador (continuam ao recarregar a página).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Como rodar
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Para gerar a versão final: `npm run build`.
+
+## Estrutura
+
+```
+src/
+  App.jsx                  estados principais, navegação entre páginas e estúdio de personalização
+  data/products.js         catálogo de produtos (para adicionar uma peça, copie um bloco)
+  utils.js                 dinheiro, cálculo de frete/descontos, cupons, salvar no navegador
+  pages/                   Shop, Favorites, Cart, Checkout, OrderDone
+  components/              ProductGrid, HomeSections, Footer, Img
+  App.css  extras.css      estilos (extras.css tem as telas novas)
+```
+
+## Regras da loja (em `src/utils.js`)
+
+| Regra | Valor |
+| --- | --- |
+| Frete padrão grátis a partir de | R$ 299,00 |
+| Frete padrão / expresso | R$ 19,90 / R$ 34,90 |
+| Desconto no Pix | 5% |
+| Cupons | `FASHION10` (10%), `FRETEGRATIS` |
